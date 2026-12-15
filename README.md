@@ -12,17 +12,28 @@ Nic nie trzeba instalować.
 
 ## Co czyści
 
-Program skanuje i pokazuje rozmiar każdej kategorii. Usuwa **tylko to, co zaznaczysz**,
+Program skanuje i pokazuje rozmiar każdej kategorii. Pod każdą kategorią jest
+krótki opis, co to znaczy i czy bezpiecznie usuwać. Usuwa **tylko to, co zaznaczysz**,
 i dopiero po Twoim potwierdzeniu:
 
-- 🗑️ **Pliki tymczasowe (%temp%)** — folder `%temp%` Twojego konta
-- 🪟 **Pliki tymczasowe Windows** — `C:\Windows\Temp`
-- 🌐 **Cache przeglądarek** — Chrome, Edge, Brave, Opera i Firefox
-- ♻️ **Kosz** — opróżnia Kosz Windows (domyślnie odznaczony!)
-- 🖼️ **Miniaturki i ikony** — cache miniaturek Eksploratora
-- 🎮 **Pamięć podręczna DirectX / shaderów** — DirectX, NVIDIA, AMD, Intel
-- 📋 **Logi i zrzuty błędów Windows** — `C:\Windows\Logs`, Minidump, MEMORY.DMP
-- ⬇️ **Pobrane aktualizacje Windows** — `C:\Windows\SoftwareDistribution\Download`
+- 🗑️ **Pliki tymczasowe (%temp%)** — resztki po programach i instalatorach z folderu
+  `%temp%` Twojego konta. ✔ Bezpiecznie usuwać — programy zrobią nowe, gdy będą potrzebne.
+- 🪟 **Pliki tymczasowe Windows** — tymczasowe pliki samego Windowsa (`C:\Windows\Temp`).
+  ✔ Bezpiecznie usuwać; część może wymagać administratora, używane pliki są pomijane.
+- 🌐 **Cache przeglądarek** — zdjęcia i pliki stron zapisane przez Chrome, Edge, Brave,
+  Operę i Firefoksa, żeby strony ładowały się szybciej. ✔ Bezpiecznie usuwać —
+  przeglądarka pobierze je znowu. Zamknij przeglądarkę przed czyszczeniem.
+- ♻️ **Kosz** — pliki, które już wyrzuciłeś do Kosza. ⚠️ Po opróżnieniu nie da się ich
+  odzyskać — zaznaczaj tylko, gdy jesteś pewien (domyślnie odznaczony!).
+- 🖼️ **Miniaturki i ikony** — małe podglądy zdjęć i ikon w Eksploratorze plików.
+  ✔ Bezpiecznie usuwać — Windows sam zrobi je od nowa.
+- 🎮 **Pamięć podręczna DirectX / shaderów** — gotowe efekty graficzne (shadery) zapisane
+  przez gry i kartę graficzną. ✔ Bezpiecznie usuwać — gry zrobią je znowu, pierwsze
+  uruchomienie może chwilę potrwać.
+- 📋 **Logi i zrzuty błędów Windows** — stare raporty o błędach Windowsa.
+  ✔ Zwykle bezpiecznie usuwać; zostaw, jeśli ktoś naprawia Ci komputer i chce je zobaczyć.
+- ⬇️ **Pobrane aktualizacje Windows** — instalatory aktualizacji, które Windows już pobrał
+  i zainstalował. ✔ Bezpiecznie usuwać po zainstalowaniu aktualizacji; wymaga administratora.
 
 ## Bezpieczeństwo
 

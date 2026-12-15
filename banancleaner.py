@@ -115,14 +115,16 @@ def build_categories(env: dict | None = None) -> list[Category]:
             id="user_temp",
             name="Pliki tymczasowe (%temp%)",
             icon="🗑️",
-            description="Folder %temp% Twojego konta — śmieci po programach i instalatorach.",
+            description="Resztki po programach i instalatorach z folderu %temp% Twojego konta. "
+            "✔ Bezpiecznie usuwać — programy zrobią nowe, gdy będą potrzebne.",
             roots=user_temp_roots,
         ),
         Category(
             id="windows_temp",
-            name=r"Pliki tymczasowe Windows (C:\Windows\Temp)",
+            name="Pliki tymczasowe Windows",
             icon="🪟",
-            description="Systemowy folder Temp. Część plików może wymagać administratora.",
+            description=r"Tymczasowe pliki samego Windowsa (C:\Windows\Temp). "
+            "✔ Bezpiecznie usuwać; część może wymagać administratora, używane pliki są pomijane.",
             roots=[windir / "Temp"],
             needs_admin=True,
         ),
@@ -130,14 +132,17 @@ def build_categories(env: dict | None = None) -> list[Category]:
             id="browser_cache",
             name="Cache przeglądarek",
             icon="🌐",
-            description="Chrome, Edge, Brave, Opera i Firefox. Zamknij przeglądarkę przed czyszczeniem.",
+            description="Zdjęcia i pliki stron zapisane przez Chrome, Edge, Brave, Operę i Firefoksa, "
+            "żeby strony ładowały się szybciej. ✔ Bezpiecznie usuwać — przeglądarka pobierze "
+            "je znowu. Zamknij przeglądarkę przed czyszczeniem.",
             root_globs=browser_globs,
         ),
         Category(
             id="recycle_bin",
             name="Kosz",
             icon="♻️",
-            description="Opróżnia Kosz Windows. Tego nie da się cofnąć!",
+            description="Pliki, które już wyrzuciłeś do Kosza. ⚠️ Po opróżnieniu nie da się ich "
+            "odzyskać — zaznaczaj tylko, gdy jesteś pewien.",
             special="recycle_bin",
             default_checked=False,
         ),
@@ -145,7 +150,8 @@ def build_categories(env: dict | None = None) -> list[Category]:
             id="thumbnails",
             name="Miniaturki i ikony (cache)",
             icon="🖼️",
-            description="Pamięć podręczna miniaturek Eksploratora — Windows odbuduje ją sam.",
+            description="Małe podglądy zdjęć i ikon w Eksploratorze plików. "
+            "✔ Bezpiecznie usuwać — Windows sam zrobi je od nowa.",
             roots=[local / "Microsoft" / "Windows" / "Explorer"],
             file_patterns=["thumbcache_*.db", "iconcache_*.db"],
         ),
@@ -153,7 +159,8 @@ def build_categories(env: dict | None = None) -> list[Category]:
             id="directx_cache",
             name="Pamięć podręczna DirectX / shaderów",
             icon="🎮",
-            description="Cache shaderów DirectX, NVIDIA i AMD — gry odbudują go przy starcie.",
+            description="Gotowe efekty graficzne (shadery) zapisane przez gry i kartę graficzną. "
+            "✔ Bezpiecznie usuwać — gry zrobią je znowu, pierwsze uruchomienie może chwilę potrwać.",
             roots=[
                 local / "D3DSCache",
                 local / "NVIDIA" / "DXCache",
@@ -167,7 +174,8 @@ def build_categories(env: dict | None = None) -> list[Category]:
             id="windows_logs",
             name="Logi i zrzuty błędów Windows",
             icon="📋",
-            description=r"C:\Windows\Logs, Minidump i MEMORY.DMP — stare raporty błędów.",
+            description="Stare raporty o błędach Windowsa (logi i zrzuty błędów). ✔ Zwykle bezpiecznie "
+            "usuwać; zostaw, jeśli ktoś naprawia Ci komputer i chce je zobaczyć.",
             roots=[windir / "Logs", windir / "Minidump", windir / "MEMORY.DMP"],
             default_checked=False,
             needs_admin=True,
@@ -176,7 +184,8 @@ def build_categories(env: dict | None = None) -> list[Category]:
             id="windows_update",
             name="Pobrane aktualizacje Windows",
             icon="⬇️",
-            description=r"C:\Windows\SoftwareDistribution\Download — instalatory już pobranych aktualizacji.",
+            description="Instalatory aktualizacji, które Windows już pobrał i zainstalował. "
+            "✔ Bezpiecznie usuwać po zainstalowaniu aktualizacji; wymaga administratora.",
             roots=[windir / "SoftwareDistribution" / "Download"],
             default_checked=False,
             needs_admin=True,
@@ -425,7 +434,9 @@ def run_self_test() -> int:
         "thumbnails", "directx_cache", "windows_logs", "windows_update",
     ], ids
     for cat in categories:
-        assert cat.name and cat.description
+        assert cat.name and len(cat.description) > 40, cat.id
+        # Pod każdą kategorią jest wyjaśnienie, czy bezpiecznie usuwać.
+        assert "bezpiecznie usuwać" in cat.description.lower() or "⚠️" in cat.description, cat.id
         if cat.special is None:
             assert cat.roots or cat.root_globs, cat.id
     # Kosz i kategorie systemowe nie są zaznaczone domyślnie.
@@ -822,7 +833,7 @@ def run_gui() -> int:
             self._update_total()
             total = sum(r.size for r in results.values())
             self.status_label.configure(
-                text=f"✅ Skan gotowy. Razem śmieci: {format_size(total)}. "
+                text=f"✔ Skan gotowy. Razem śmieci: {format_size(total)}. "
                      "Zaznacz kategorie i kliknij WYCZYŚĆ."
             )
             self._draw_progress(1)
